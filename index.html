@@ -1,0 +1,1093 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Miheer Chouhan | Portfolio</title>
+  <meta name="description" content="Portfolio of Miheer Chouhan - BCA Student, aspiring developer." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0a1020;
+      --bg-2: #101a33;
+      --surface: rgba(255, 255, 255, 0.05);
+      --surface-solid: #141d35;
+      --blue: #4f8cff;
+      --blue-glow: #6aa3ff;
+      --red: #ff4d5a;
+      --red-glow: #ff6b76;
+      --text: #f3f6ff;
+      --muted: #a9b7d6;
+      --line: rgba(255, 255, 255, 0.1);
+      --radius: 18px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      overflow-x: hidden;
+      line-height: 1.6;
+    }
+
+    /* Ambient background */
+    .bg-shape {
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(80px);
+      opacity: 0.55;
+      z-index: 0;
+      pointer-events: none;
+    }
+    .bg-shape.blue {
+      width: 420px;
+      height: 420px;
+      background: radial-gradient(circle, #3d7bff 0%, transparent 70%);
+      top: -80px;
+      left: -100px;
+    }
+    .bg-shape.red {
+      width: 340px;
+      height: 340px;
+      background: radial-gradient(circle, #ff4d5a 0%, transparent 70%);
+      top: 35%;
+      right: -80px;
+    }
+    .bg-shape.blue2 {
+      width: 300px;
+      height: 300px;
+      background: radial-gradient(circle, #2f6fff 0%, transparent 70%);
+      bottom: 5%;
+      left: 20%;
+      opacity: 0.35;
+    }
+
+    .page {
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Nav */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(14px);
+      background: rgba(10, 16, 32, 0.72);
+      border-bottom: 1px solid var(--line);
+    }
+    .nav {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 16px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--text);
+    }
+    .brand-mark {
+      width: 44px;
+      height: 44px;
+      flex-shrink: 0;
+    }
+    .brand-name {
+      font-family: 'Chakra Petch', sans-serif;
+      font-weight: 700;
+      font-size: 1.15rem;
+      letter-spacing: 0.5px;
+    }
+    .brand-name span {
+      color: var(--red);
+    }
+    .nav-links {
+      display: flex;
+      gap: 28px;
+      list-style: none;
+    }
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.95rem;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover {
+      color: var(--text);
+    }
+
+    /* Hero */
+    .hero {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 72px 24px 40px;
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+      gap: 40px;
+      align-items: center;
+      min-height: calc(100vh - 80px);
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--blue-glow);
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      margin-bottom: 20px;
+    }
+    .eyebrow-line {
+      width: 36px;
+      height: 3px;
+      background: linear-gradient(90deg, var(--red), var(--blue));
+      border-radius: 2px;
+    }
+    .hero h1 {
+      font-family: 'Chakra Petch', sans-serif;
+      font-size: clamp(2.6rem, 6vw, 4.6rem);
+      line-height: 1.05;
+      font-weight: 700;
+      margin-bottom: 10px;
+      letter-spacing: -0.5px;
+    }
+    .hero h1 .name-accent {
+      color: transparent;
+      background: linear-gradient(135deg, var(--blue-glow) 0%, #9ec0ff 45%, var(--red-glow) 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+    }
+    .hero .tagline {
+      font-size: 1.15rem;
+      color: var(--muted);
+      max-width: 560px;
+      margin: 22px 0 28px;
+    }
+    .hero .tagline strong {
+      color: var(--text);
+      font-weight: 500;
+    }
+
+    .info-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 34px;
+    }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 20px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      font-size: 0.95rem;
+      backdrop-filter: blur(6px);
+    }
+    .pill .pill-icon {
+      font-size: 1.15rem;
+      line-height: 1;
+    }
+    .pill .pill-label {
+      color: var(--muted);
+      font-size: 0.82rem;
+      display: block;
+      line-height: 1.2;
+    }
+    .pill .pill-value {
+      font-weight: 600;
+      color: var(--text);
+      display: block;
+      line-height: 1.3;
+    }
+    .pill.age { border-color: rgba(79, 140, 255, 0.35); }
+    .pill.course { border-color: rgba(255, 77, 90, 0.35); }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      align-items: center;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 14px 28px;
+      border-radius: 12px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.98rem;
+      font-weight: 600;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s, background 0.2s;
+    }
+    .btn:hover {
+      transform: translateY(-2px);
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--blue) 0%, #3a78f0 100%);
+      color: #fff;
+      box-shadow: 0 10px 28px rgba(79, 140, 255, 0.3);
+    }
+    .btn-primary:hover {
+      box-shadow: 0 14px 34px rgba(79, 140, 255, 0.4);
+    }
+    .btn-outline {
+      background: transparent;
+      color: var(--text);
+      border: 1px solid rgba(255, 77, 90, 0.55);
+    }
+    .btn-outline:hover {
+      background: rgba(255, 77, 90, 0.1);
+    }
+
+    /* Hero visual */
+    .hero-visual {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 420px;
+    }
+    .profile-card {
+      position: relative;
+      width: min(360px, 100%);
+      padding: 36px 28px 30px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.08) 0%, rgba(255,255,255,0.03) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 28px;
+      text-align: center;
+      backdrop-filter: blur(10px);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+    }
+    .profile-card::before {
+      content: '';
+      position: absolute;
+      inset: -1px;
+      border-radius: 28px;
+      padding: 1px;
+      background: linear-gradient(135deg, rgba(79,140,255,0.6), transparent 40%, rgba(255,77,90,0.6));
+      -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+      mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      pointer-events: none;
+    }
+    .avatar-ring {
+      width: 150px;
+      height: 150px;
+      margin: 0 auto 20px;
+      border-radius: 50%;
+      padding: 5px;
+      background: linear-gradient(135deg, var(--blue), var(--red));
+      box-shadow: 0 10px 30px rgba(79, 140, 255, 0.25);
+    }
+    .avatar-inner {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      background: linear-gradient(180deg, #1a2747 0%, #111a33 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+    .avatar-inner svg {
+      width: 92px;
+      height: 92px;
+      display: block;
+    }
+    .profile-card .card-name {
+      font-family: 'Chakra Petch', sans-serif;
+      font-size: 1.5rem;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+    .profile-card .card-role {
+      color: var(--muted);
+      font-size: 0.95rem;
+      margin-bottom: 18px;
+    }
+    .card-badges {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .mini-badge {
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.3px;
+    }
+    .mini-badge.blue {
+      background: rgba(79, 140, 255, 0.16);
+      color: #9dc0ff;
+      border: 1px solid rgba(79, 140, 255, 0.3);
+    }
+    .mini-badge.red {
+      background: rgba(255, 77, 90, 0.14);
+      color: #ff9aa2;
+      border: 1px solid rgba(255, 77, 90, 0.3);
+    }
+
+    /* Floating emojis */
+    .float-emoji {
+      position: absolute;
+      font-size: 2rem;
+      line-height: 1;
+      filter: drop-shadow(0 8px 18px rgba(0,0,0,0.35));
+      animation: floatY 4.5s ease-in-out infinite;
+      user-select: none;
+      z-index: 5;
+    }
+    .float-emoji.e1 { top: 10px; left: 5%; font-size: 2.2rem; animation-delay: 0s; }
+    .float-emoji.e2 { top: 30px; right: 6%; font-size: 2rem; animation-delay: 0.8s; }
+    .float-emoji.e3 { bottom: 40px; left: 0%; font-size: 1.9rem; animation-delay: 1.4s; }
+    .float-emoji.e4 { bottom: 20px; right: 2%; font-size: 2.3rem; animation-delay: 0.4s; }
+    .float-emoji.e5 { top: 45%; left: -2%; font-size: 1.6rem; animation-delay: 1.8s; }
+    .float-emoji.e6 { top: 50%; right: -2%; font-size: 1.7rem; animation-delay: 2.2s; }
+
+    @keyframes floatY {
+      0%, 100% { transform: translateY(0px) rotate(0deg) scale(1); }
+      25% { transform: translateY(-12px) rotate(-6deg) scale(1.05); }
+      50% { transform: translateY(-4px) rotate(4deg) scale(1); }
+      75% { transform: translateY(-14px) rotate(-3deg) scale(1.06); }
+    }
+
+    /* Pop-in animation */
+    .pop-in {
+      opacity: 0;
+      transform: translateY(24px) scale(0.98);
+      animation: popIn 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+    }
+    .pop-in.d1 { animation-delay: 0.1s; }
+    .pop-in.d2 { animation-delay: 0.25s; }
+    .pop-in.d3 { animation-delay: 0.4s; }
+    .pop-in.d4 { animation-delay: 0.55s; }
+    .pop-in.d5 { animation-delay: 0.7s; }
+
+    @keyframes popIn {
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    /* Sections */
+    section {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 72px 24px;
+    }
+    .section-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--red);
+      text-transform: uppercase;
+      letter-spacing: 1.8px;
+      margin-bottom: 14px;
+    }
+    .section-label::before {
+      content: '';
+      width: 28px;
+      height: 3px;
+      background: var(--red);
+      border-radius: 2px;
+    }
+    .section-title {
+      font-family: 'Chakra Petch', sans-serif;
+      font-size: clamp(1.9rem, 4vw, 3rem);
+      line-height: 1.15;
+      margin-bottom: 16px;
+    }
+    .section-title .blue {
+      color: var(--blue-glow);
+    }
+    .section-desc {
+      color: var(--muted);
+      max-width: 640px;
+      font-size: 1.05rem;
+      margin-bottom: 36px;
+    }
+
+    /* About */
+    .about-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+      gap: 28px;
+      align-items: stretch;
+    }
+    .about-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 30px;
+      backdrop-filter: blur(6px);
+    }
+    .about-card p {
+      color: var(--muted);
+      font-size: 1.02rem;
+      margin-bottom: 16px;
+    }
+    .about-card p:last-of-type {
+      margin-bottom: 0;
+    }
+    .about-card p strong {
+      color: var(--text);
+    }
+    .about-highlights {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+    .highlight {
+      background: linear-gradient(180deg, rgba(79,140,255,0.1) 0%, rgba(255,255,255,0.03) 100%);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 22px 20px;
+      transition: transform 0.25s, border-color 0.25s;
+    }
+    .highlight:hover {
+      transform: translateY(-4px);
+      border-color: rgba(79, 140, 255, 0.35);
+    }
+    .highlight.red-tint {
+      background: linear-gradient(180deg, rgba(255,77,90,0.1) 0%, rgba(255,255,255,0.03) 100%);
+    }
+    .highlight.red-tint:hover {
+      border-color: rgba(255, 77, 90, 0.35);
+    }
+    .highlight-icon {
+      font-size: 1.7rem;
+      margin-bottom: 10px;
+      display: block;
+    }
+    .highlight .h-label {
+      font-size: 0.8rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 4px;
+      display: block;
+    }
+    .highlight .h-value {
+      font-family: 'Chakra Petch', sans-serif;
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    /* Skills */
+    .skills-wrap {
+      background: linear-gradient(180deg, rgba(16, 26, 51, 0.6) 0%, rgba(10, 16, 32, 0) 100%);
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+    }
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 20px;
+    }
+    .skill-card {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 28px 22px;
+      transition: transform 0.25s, border-color 0.25s, box-shadow 0.25s;
+      position: relative;
+      overflow: hidden;
+    }
+    .skill-card:hover {
+      transform: translateY(-6px);
+      border-color: rgba(79, 140, 255, 0.45);
+      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.25);
+    }
+    .skill-card:nth-child(even):hover {
+      border-color: rgba(255, 77, 90, 0.45);
+    }
+    .skill-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+    .skill-icon {
+      width: 52px;
+      height: 52px;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.6rem;
+      background: rgba(79, 140, 255, 0.14);
+      border: 1px solid rgba(79, 140, 255, 0.2);
+    }
+    .skill-card:nth-child(even) .skill-icon {
+      background: rgba(255, 77, 90, 0.12);
+      border-color: rgba(255, 77, 90, 0.2);
+    }
+    .skill-emoji-pop {
+      font-size: 1.2rem;
+      opacity: 0.9;
+      transition: transform 0.25s;
+    }
+    .skill-card:hover .skill-emoji-pop {
+      transform: scale(1.35) rotate(-10deg);
+    }
+    .skill-card h3 {
+      font-family: 'Chakra Petch', sans-serif;
+      font-size: 1.15rem;
+      margin-bottom: 8px;
+      font-weight: 600;
+    }
+    .skill-card p {
+      color: var(--muted);
+      font-size: 0.9rem;
+      line-height: 1.65;
+      margin-bottom: 18px;
+      min-height: 44px;
+    }
+    .skill-bar {
+      width: 100%;
+      height: 6px;
+      background: rgba(255, 255, 255, 0.08);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .skill-bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--blue), #8ab4ff);
+      width: 0;
+      transition: width 1.2s cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
+    .skill-card:nth-child(even) .skill-bar-fill {
+      background: linear-gradient(90deg, var(--red), #ff9aa2);
+    }
+    .skill-level {
+      margin-top: 10px;
+      font-size: 0.78rem;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+    }
+    .skill-level span:last-child {
+      color: #c9d8f5;
+      font-weight: 600;
+    }
+
+    /* Contact / CTA */
+    .cta-box {
+      background: linear-gradient(135deg, rgba(79, 140, 255, 0.16) 0%, rgba(20, 29, 53, 0.9) 45%, rgba(255, 77, 90, 0.14) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 24px;
+      padding: 44px 36px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 28px;
+      flex-wrap: wrap;
+    }
+    .cta-box h2 {
+      font-family: 'Chakra Petch', sans-serif;
+      font-size: clamp(1.6rem, 3.5vw, 2.4rem);
+      margin-bottom: 10px;
+    }
+    .cta-box p {
+      color: var(--muted);
+      max-width: 560px;
+      font-size: 1.02rem;
+    }
+    .cta-emoji {
+      font-size: 3.2rem;
+      display: inline-block;
+      animation: floatY 3.5s ease-in-out infinite;
+    }
+
+    /* Footer */
+    footer {
+      padding: 28px 24px 40px;
+      text-align: center;
+      color: #7f8fb3;
+      font-size: 0.92rem;
+      border-top: 1px solid var(--line);
+    }
+    footer .footer-name {
+      color: var(--text);
+      font-weight: 600;
+    }
+    footer .heart {
+      color: var(--red);
+    }
+
+    /* Responsive */
+    @media (max-width: 980px) {
+      .hero {
+        grid-template-columns: 1fr;
+        min-height: auto;
+        padding-top: 48px;
+        gap: 20px;
+      }
+      .hero-visual {
+        min-height: 380px;
+        order: -1;
+      }
+      .about-grid {
+        grid-template-columns: 1fr;
+      }
+      .skills-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+    @media (max-width: 640px) {
+      .nav {
+        padding: 14px 18px;
+      }
+      .nav-links {
+        display: none;
+      }
+      .hero {
+        padding: 36px 18px 24px;
+      }
+      section {
+        padding: 56px 18px;
+      }
+      .about-highlights {
+        grid-template-columns: 1fr;
+      }
+      .skills-grid {
+        grid-template-columns: 1fr;
+      }
+      .profile-card {
+        padding: 28px 20px 24px;
+      }
+      .cta-box {
+        padding: 30px 22px;
+      }
+      .float-emoji.e5,
+      .float-emoji.e6 {
+        display: none;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+      .pop-in {
+        opacity: 1;
+        transform: none;
+      }
+      .skill-bar-fill {
+        transition: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Ambient background shapes -->
+  <div class="bg-shape blue" aria-hidden="true"></div>
+  <div class="bg-shape red" aria-hidden="true"></div>
+  <div class="bg-shape blue2" aria-hidden="true"></div>
+
+  <div class="page">
+    <!-- Header -->
+    <header>
+      <nav class="nav">
+        <a class="brand" href="#home" aria-label="Miheer Chouhan home">
+          <!-- Student logo (SVG) -->
+          <svg class="brand-mark" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Student logo">
+            <defs>
+              <linearGradient id="logoGrad" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#4f8cff"/>
+                <stop offset="100%" stop-color="#ff4d5a"/>
+              </linearGradient>
+            </defs>
+            <circle cx="32" cy="32" r="30" fill="#141d35" stroke="url(#logoGrad)" stroke-width="2.5"/>
+            <!-- graduation cap -->
+            <path d="M32 18L14 27L32 36L50 27L32 18Z" fill="#4f8cff"/>
+            <path d="M32 18L14 27L32 36L50 27L32 18Z" fill="url(#logoGrad)" fill-opacity="0.35"/>
+            <path d="M22 31V38C22 38 26 43 32 43C38 43 42 38 42 38V31L32 36L22 31Z" fill="#7fb0ff"/>
+            <path d="M46 29V37" stroke="#ff4d5a" stroke-width="2" stroke-linecap="round"/>
+            <circle cx="46" cy="39" r="2.2" fill="#ff4d5a"/>
+            <!-- book accent -->
+            <path d="M24 46H40" stroke="#4f8cff" stroke-width="1.8" stroke-linecap="round" opacity="0.9"/>
+          </svg>
+          <span class="brand-name">Miheer<span>.</span></span>
+        </a>
+        <ul class="nav-links">
+          <li><a href="#home">Home</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#skills">Skills</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <!-- Hero -->
+    <main id="home" class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow pop-in d1"><span class="eyebrow-line"></span>Student Portfolio</p>
+        <h1 class="pop-in d2">
+          Hi, I'm <br />
+          <span class="name-accent">Miheer Chouhan</span>
+        </h1>
+        <p class="tagline pop-in d3">
+          A passionate <strong>BCA student</strong> who loves learning, building, and growing in the world of technology. 
+          I enjoy turning ideas into clean, useful digital experiences. <span aria-hidden="true">🚀</span>
+        </p>
+
+        <div class="info-pills pop-in d4">
+          <div class="pill age">
+            <span class="pill-icon" aria-hidden="true">🎂</span>
+            <div>
+              <span class="pill-label">Age</span>
+              <span class="pill-value">23 Years</span>
+            </div>
+          </div>
+          <div class="pill course">
+            <span class="pill-icon" aria-hidden="true">🎓</span>
+            <div>
+              <span class="pill-label">Course</span>
+              <span class="pill-value">BCA</span>
+            </div>
+          </div>
+          <div class="pill">
+            <span class="pill-icon" aria-hidden="true">📍</span>
+            <div>
+              <span class="pill-label">Status</span>
+              <span class="pill-value">Student & Learner</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-actions pop-in d5">
+          <a class="btn btn-primary" href="#skills">Explore My Skills <span aria-hidden="true">→</span></a>
+          <a class="btn btn-outline" href="#about">About Me</a>
+        </div>
+      </div>
+
+      <div class="hero-visual pop-in d3">
+        <!-- Floating emojis -->
+        <span class="float-emoji e1" aria-hidden="true">💻</span>
+        <span class="float-emoji e2" aria-hidden="true">✨</span>
+        <span class="float-emoji e3" aria-hidden="true">🎯</span>
+        <span class="float-emoji e4" aria-hidden="true">🔥</span>
+        <span class="float-emoji e5" aria-hidden="true">📚</span>
+        <span class="float-emoji e6" aria-hidden="true">⚡</span>
+
+        <div class="profile-card">
+          <div class="avatar-ring">
+            <div class="avatar-inner">
+              <!-- Student avatar/logo illustration -->
+              <svg viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Student illustration">
+                <defs>
+                  <linearGradient id="capGrad" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#6aa3ff"/>
+                    <stop offset="100%" stop-color="#3d7bff"/>
+                  </linearGradient>
+                </defs>
+                <!-- shoulders -->
+                <path d="M25 105C25 90 38 80 60 80C82 80 95 90 95 105" fill="#24365f"/>
+                <path d="M25 105C25 90 38 80 60 80C82 80 95 90 95 105" stroke="#4f8cff" stroke-opacity="0.4"/>
+                <!-- neck -->
+                <rect x="52" y="68" width="16" height="16" rx="5" fill="#f2c9a0"/>
+                <!-- face -->
+                <ellipse cx="60" cy="52" rx="24" ry="26" fill="#f6d2ad"/>
+                <!-- hair -->
+                <path d="M36 50C36 35 45 26 60 26C75 26 84 35 84 50C84 42 80 36 74 34C68 40 54 42 46 36C40 40 36 44 36 50Z" fill="#2a1f1a"/>
+                <!-- eyes -->
+                <ellipse cx="52" cy="54" rx="2.6" ry="3" fill="#2a2a2a"/>
+                <ellipse cx="68" cy="54" rx="2.6" ry="3" fill="#2a2a2a"/>
+                <circle cx="53" cy="53" r="0.9" fill="#ffffff"/>
+                <circle cx="69" cy="53" r="0.9" fill="#ffffff"/>
+                <!-- smile -->
+                <path d="M53 64C56 67 64 67 67 64" stroke="#a86a4b" stroke-width="1.8" stroke-linecap="round"/>
+                <!-- graduation cap -->
+                <path d="M60 10L28 24L60 38L92 24L60 10Z" fill="url(#capGrad)"/>
+                <path d="M60 10L28 24L60 38L92 24L60 10Z" fill="#ff4d5a" fill-opacity="0.18"/>
+                <path d="M44 30V40C44 40 50 46 60 46C70 46 76 40 76 40V30L60 38L44 30Z" fill="#5a93ff"/>
+                <path d="M86 27V40" stroke="#ff4d5a" stroke-width="2.4" stroke-linecap="round"/>
+                <circle cx="86" cy="43" r="3" fill="#ff4d5a"/>
+                <circle cx="86" cy="43" r="1.2" fill="#ffd2d6"/>
+              </svg>
+            </div>
+          </div>
+          <h2 class="card-name">Miheer Chouhan</h2>
+          <p class="card-role">BCA Student &bull; Tech Enthusiast</p>
+          <div class="card-badges">
+            <span class="mini-badge blue">Age: 23</span>
+            <span class="mini-badge red">BCA</span>
+            <span class="mini-badge blue">Student</span>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- About -->
+    <section id="about">
+      <p class="section-label">About Me</p>
+      <h2 class="section-title">A student with a <span class="blue">passion to grow</span> <span aria-hidden="true">🌟</span></h2>
+      <p class="section-desc">
+        Here's a little introduction about who I am and what I'm currently pursuing.
+      </p>
+
+      <div class="about-grid">
+        <div class="about-card">
+          <p>
+            Hello! I'm <strong>Miheer Chouhan</strong>, a <strong>23-year-old BCA student</strong> with a strong interest in technology and software development.
+            I enjoy learning new skills and building my knowledge step by step.
+          </p>
+          <p>
+            As a student, I'm focused on improving my technical foundation, exploring programming concepts, and creating projects that help me grow.
+            I'm curious, motivated, and always ready to learn something new. <span aria-hidden="true">💡</span>
+          </p>
+          <p>
+            My goal is to become a skilled professional in the IT field and build solutions that make a real impact.
+          </p>
+        </div>
+
+        <div class="about-highlights">
+          <div class="highlight">
+            <span class="highlight-icon" aria-hidden="true">👤</span>
+            <span class="h-label">Name</span>
+            <div class="h-value">Miheer Chouhan</div>
+          </div>
+          <div class="highlight red-tint">
+            <span class="highlight-icon" aria-hidden="true">🎂</span>
+            <span class="h-label">Age</span>
+            <div class="h-value">23 Years</div>
+          </div>
+          <div class="highlight red-tint">
+            <span class="highlight-icon" aria-hidden="true">🎓</span>
+            <span class="h-label">Course</span>
+            <div class="h-value">BCA</div>
+          </div>
+          <div class="highlight">
+            <span class="highlight-icon" aria-hidden="true">💼</span>
+            <span class="h-label">Role</span>
+            <div class="h-value">Student</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Skills -->
+    <div class="skills-wrap">
+      <section id="skills">
+        <p class="section-label">My Skills</p>
+        <h2 class="section-title">What I'm <span class="blue">learning & building</span> <span aria-hidden="true">🛠️</span></h2>
+        <p class="section-desc">
+          These are some of the key skills I'm developing during my BCA journey. I'm continuously practicing and improving every day.
+        </p>
+
+        <div class="skills-grid">
+          <article class="skill-card">
+            <div class="skill-top">
+              <div class="skill-icon" aria-hidden="true">🌐</div>
+              <span class="skill-emoji-pop" aria-hidden="true">✨</span>
+            </div>
+            <h3>HTML & CSS</h3>
+            <p>Building clean, responsive web pages with modern layouts and styling.</p>
+            <div class="skill-bar" aria-hidden="true"><div class="skill-bar-fill" data-level="85"></div></div>
+            <div class="skill-level"><span>Proficiency</span><span>85%</span></div>
+          </article>
+
+          <article class="skill-card">
+            <div class="skill-top">
+              <div class="skill-icon" aria-hidden="true">⚙️</div>
+              <span class="skill-emoji-pop" aria-hidden="true">🔥</span>
+            </div>
+            <h3>JavaScript</h3>
+            <p>Adding interactivity and logic to make websites dynamic and engaging.</p>
+            <div class="skill-bar" aria-hidden="true"><div class="skill-bar-fill" data-level="75"></div></div>
+            <div class="skill-level"><span>Proficiency</span><span>75%</span></div>
+          </article>
+
+          <article class="skill-card">
+            <div class="skill-top">
+              <div class="skill-icon" aria-hidden="true">💻</div>
+              <span class="skill-emoji-pop" aria-hidden="true">🚀</span>
+            </div>
+            <h3>C / C++</h3>
+            <p>Strong fundamentals in programming logic, problem-solving, and core concepts.</p>
+            <div class="skill-bar" aria-hidden="true"><div class="skill-bar-fill" data-level="80"></div></div>
+            <div class="skill-level"><span>Proficiency</span><span>80%</span></div>
+          </article>
+
+          <article class="skill-card">
+            <div class="skill-top">
+              <div class="skill-icon" aria-hidden="true">🗄️</div>
+              <span class="skill-emoji-pop" aria-hidden="true">💡</span>
+            </div>
+            <h3>Database & SQL</h3>
+            <p>Understanding data storage, queries, and managing information efficiently.</p>
+            <div class="skill-bar" aria-hidden="true"><div class="skill-bar-fill" data-level="70"></div></div>
+            <div class="skill-level"><span>Proficiency</span><span>70%</span></div>
+          </article>
+
+          <article class="skill-card">
+            <div class="skill-top">
+              <div class="skill-icon" aria-hidden="true">🐍</div>
+              <span class="skill-emoji-pop" aria-hidden="true">⭐</span>
+            </div>
+            <h3>Python Basics</h3>
+            <p>Writing simple scripts and learning programming with a versatile language.</p>
+            <div class="skill-bar" aria-hidden="true"><div class="skill-bar-fill" data-level="72"></div></div>
+            <div class="skill-level"><span>Proficiency</span><span>72%</span></div>
+          </article>
+
+          <article class="skill-card">
+            <div class="skill-top">
+              <div class="skill-icon" aria-hidden="true">🧠</div>
+              <span class="skill-emoji-pop" aria-hidden="true">🎯</span>
+            </div>
+            <h3>Problem Solving</h3>
+            <p>Breaking down challenges and finding logical, practical solutions.</p>
+            <div class="skill-bar" aria-hidden="true"><div class="skill-bar-fill" data-level="78"></div></div>
+            <div class="skill-level"><span>Proficiency</span><span>78%</span></div>
+          </article>
+
+          <article class="skill-card">
+            <div class="skill-top">
+              <div class="skill-icon" aria-hidden="true">🤝</div>
+              <span class="skill-emoji-pop" aria-hidden="true">😊</span>
+            </div>
+            <h3>Communication</h3>
+            <p>Sharing ideas clearly and working well with others in a team environment.</p>
+            <div class="skill-bar" aria-hidden="true"><div class="skill-bar-fill" data-level="82"></div></div>
+            <div class="skill-level"><span>Proficiency</span><span>82%</span></div>
+          </article>
+
+          <article class="skill-card">
+            <div class="skill-top">
+              <div class="skill-icon" aria-hidden="true">📖</div>
+              <span class="skill-emoji-pop" aria-hidden="true">🌱</span>
+            </div>
+            <h3>Quick Learner</h3>
+            <p>Always curious and ready to pick up new technologies and concepts.</p>
+            <div class="skill-bar" aria-hidden="true"><div class="skill-bar-fill" data-level="90"></div></div>
+            <div class="skill-level"><span>Proficiency</span><span>90%</span></div>
+          </article>
+        </div>
+      </section>
+    </div>
+
+    <!-- Contact / CTA -->
+    <section id="contact">
+      <div class="cta-box">
+        <div>
+          <p class="section-label" style="margin-bottom: 10px;">Let's Connect</p>
+          <h2>Thanks for visiting my portfolio! <span aria-hidden="true">🙌</span></h2>
+          <p>
+            I'm <strong style="color:#f3f6ff;">Miheer Chouhan</strong>, a BCA student eager to learn, grow, and explore new opportunities in tech.
+            Let's build something great together.
+          </p>
+        </div>
+        <div style="text-align: center; min-width: 160px;">
+          <div class="cta-emoji" aria-hidden="true">📩</div>
+          <p style="margin-top: 14px; color: #c9d8f5; font-weight: 600; font-family: 'Chakra Petch', sans-serif;">Keep Learning. Keep Growing.</p>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <p>Made with <span class="heart" aria-hidden="true">&#10084;</span> by <span class="footer-name">Miheer Chouhan</span> &bull; BCA Student &bull; 2026</p>
+    </footer>
+  </div>
+
+  <script>
+    // Animate skill bars when they come into view
+    (function () {
+      const bars = document.querySelectorAll('.skill-bar-fill');
+      if (!('IntersectionObserver' in window)) {
+        // Fallback: show immediately
+        bars.forEach(bar => { bar.style.width = bar.dataset.level + '%'; });
+        return;
+      }
+
+      const observer = new IntersectionObserver((entries, obs) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            const bar = entry.target;
+            bar.style.width = bar.dataset.level + '%';
+            obs.unobserve(bar);
+          }
+        });
+      }, { threshold: 0.3 });
+
+      bars.forEach(bar => observer.observe(bar));
+    })();
+
+    // Small "emoji pop" burst on click for fun
+    (function () {
+      const emojis = ['✨', '🔥', '💙', '❤️', '🚀', '⭐', '🎓', '💻'];
+      document.addEventListener('click', function (e) {
+        // avoid popping when selecting text or clicking links/buttons excessively
+        const tag = (e.target.tagName || '').toLowerCase();
+        if (tag === 'a' || tag === 'button' || e.target.closest('a') || e.target.closest('button')) return;
+
+        const count = 5;
+        for (let i = 0; i < count; i++) {
+          const span = document.createElement('span');
+          span.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+          span.style.position = 'fixed';
+          span.style.left = e.clientX + 'px';
+          span.style.top = e.clientY + 'px';
+          span.style.pointerEvents = 'none';
+          span.style.fontSize = (16 + Math.random() * 14) + 'px';
+          span.style.zIndex = '9999';
+          span.style.transition = 'transform 700ms cubic-bezier(0.2,0.8,0.2,1), opacity 700ms ease';
+          span.style.transform = 'translate(-50%, -50%) scale(0.6)';
+          span.style.opacity = '1';
+          document.body.appendChild(span);
+
+          const angle = (Math.PI * 2 * i) / count + (Math.random() * 0.6);
+          const distance = 30 + Math.random() * 40;
+          const tx = Math.cos(angle) * distance;
+          const ty = Math.sin(angle) * distance - 20;
+
+          requestAnimationFrame(() => {
+            span.style.transform = 'translate(calc(-50% + ' + tx + 'px), calc(-50% + ' + ty + 'px)) scale(1.1)';
+            span.style.opacity = '0';
+          });
+
+          setTimeout(() => span.remove(), 750);
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
