@@ -313,6 +313,16 @@
       overflow: hidden;
     }
     .avatar-inner svg { width: 94px; height: 94px; }
+    .avatar-inner img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 20%;
+      display: block;
+    }
+    .avatar-inner .fallback-avatar { display: none; }
+    .avatar-inner img.broken { display: none; }
+    .avatar-inner img.broken + .fallback-avatar { display: block; }
     .profile-card h2 {
       font-family: 'Chakra Petch', sans-serif;
       font-size: 1.5rem; font-weight: 700;
@@ -673,8 +683,10 @@
         <div class="profile-card">
           <div class="avatar-ring">
             <div class="avatar-inner">
-              <!-- Student avatar illustration -->
-              <svg viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Student avatar">
+              <!-- Profile photo -->
+              <img src="profile.jpg" alt="Miheer Chouhan" onerror="this.classList.add('broken')" />
+              <!-- Student avatar illustration (fallback if photo fails to load) -->
+              <svg class="fallback-avatar" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Student avatar">
                 <path d="M22 108C22 91 37 80 60 80C83 80 98 91 98 108" fill="#24365f"/>
                 <path d="M22 108C22 91 37 80 60 80C83 80 98 91 98 108" stroke="#4f8cff" stroke-opacity="0.45"/>
                 <rect x="52" y="68" width="16" height="16" rx="5" fill="#f2c9a0"/>
